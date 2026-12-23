@@ -37,10 +37,19 @@ class ArchIsoProfileTests(unittest.TestCase):
         self.assertIn("syslinux", packages)
 
     def test_bios_and_uefi_boot_configs_are_present(self):
-        self.assertTrue((PROFILE / "syslinux/syslinux.cfg").is_file())
-        self.assertTrue(
-            (PROFILE / "efiboot/loader/entries/01-veltos.conf").is_file()
+        syslinux = (PROFILE / "syslinux/syslinux.cfg").read_text(
+            encoding="utf-8"
         )
+        self.assertIn("systemd.firstboot=0", syslinux)
+        self.assertTrue(
+            (
+                PROFILE / "efiboot/loader/entries/01-veltos.conf"
+            ).is_file()
+        )
+        uefi = (
+            PROFILE / "efiboot/loader/entries/01-veltos.conf"
+        ).read_text(encoding="utf-8")
+        self.assertIn("systemd.firstboot=0", uefi)
 
     def test_initramfs_includes_archiso_live_root_hooks(self):
         config = (
