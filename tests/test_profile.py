@@ -42,6 +42,14 @@ class ArchIsoProfileTests(unittest.TestCase):
             (PROFILE / "efiboot/loader/entries/01-veltos.conf").is_file()
         )
 
+    def test_initramfs_includes_archiso_live_root_hooks(self):
+        config = (
+            AIROOTFS / "etc/mkinitcpio.conf.d/archiso.conf"
+        ).read_text(encoding="utf-8")
+
+        self.assertIn("archiso archiso_loop_mnt", config)
+        self.assertIn("block filesystems", config)
+
     def test_live_graphical_session_waits_for_user_and_network(self):
         manager = AIROOTFS / "etc/systemd/system"
         sddm = (AIROOTFS / "etc/sddm.conf.d/10-veltos.conf").read_text(
