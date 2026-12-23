@@ -56,8 +56,17 @@ jobs:
           fi
 
       - name: Upload ISO artifact
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: veltos-iso
           path: ${{ runner.temp }}/veltos-iso-out/*.iso
-          if-no-files-found: error
+          if-no-files-found: ignore
+
+      - name: Upload QEMU serial log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: veltos-qemu-serial-log
+          path: ${{ runner.temp }}/veltos-qemu-serial.log
+          if-no-files-found: ignore
