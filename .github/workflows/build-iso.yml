@@ -30,30 +30,22 @@ jobs:
             archlinux:latest \
             bash -lc 'pacman -Syu --noconfirm archiso && mkarchiso -v -w /work -o /out /src/iso/profile'
 
-      - name: Smoke-test ISO boot in QEMU
+      - name: Install QEMU and OVMF
         run: |
           sudo apt-get update
-          sudo apt-get install --no-install-recommends --yes qemu-system-x86
+          sudo apt-get install --no-install-recommends --yes qemu-system-x86 ovmf
+
+      - name: Smoke-test BIOS boot
+        run: |
           iso="$(find "$RUNNER_TEMP/veltos-iso-out" -maxdepth 1 -name '*.iso' -print -quit)"
           test -n "$iso"
-          log="$RUNNER_TEMP/veltos-qemu-serial.log"
-          set +e
-          timeout --signal=TERM 300s qemu-system-x86_64 \
-            -machine accel=tcg -m 4096 -smp 2 \
-            -cdrom "$iso" -boot order=d \
-            -display none -serial "file:$log" -monitor none -no-reboot
-          qemu_status=$?
-          set -e
-          if [ "$qemu_status" -ne 0 ] && [ "$qemu_status" -ne 124 ]; then
-            echo "QEMU exited unexpectedly with status $qemu_status"
-            tail -n 80 "$log" || true
-            exit "$qemu_status"
-          fi
-          if ! grep -E 'Reached target Graphical Interface|Started .*Simple Desktop Display Manager|Started sddm.service' "$log"; then
-            echo "ISO did not reach the graphical login target"
-            tail -n 80 "$log" || true
-            exit 1
-          fi
+          bash tests/smoke-iso-qemu.sh bios "$iso" "$RUNNER_TEMP/veltos-qemu-bios.log"
+
+      - name: Smoke-test UEFI boot
+        run: |
+          iso="$(find "$RUNNER_TEMP/veltos-iso-out" -maxdepth 1 -name '*.iso' -print -quit)"
+          test -n "$iso"
+          bash tests/smoke-iso-qemu.sh uefi "$iso" "$RUNNER_TEMP/veltos-qemu-uefi.log"
 
       - name: Upload ISO artifact
         if: always()
@@ -63,10 +55,12 @@ jobs:
           path: ${{ runner.temp }}/veltos-iso-out/*.iso
           if-no-files-found: ignore
 
-      - name: Upload QEMU serial log
+      - name: Upload QEMU serial logs
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: veltos-qemu-serial-log
-          path: ${{ runner.temp }}/veltos-qemu-serial.log
+          name: veltos-qemu-serial-logs
+          path: |
+            ${{ runner.temp }}/veltos-qemu-bios.log
+            ${{ runner.temp }}/veltos-qemu-uefi.log
           if-no-files-found: ignore

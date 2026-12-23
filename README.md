@@ -35,8 +35,8 @@ sudo mkarchiso -v -w /var/tmp/veltos-work -o out iso/profile
 
 Pushing ISO profile changes to `main` also runs the **Build VeltOS ISO**
 workflow, which builds the ISO and smoke-tests boot to the graphical target in
-QEMU. Download its `veltos-iso` artifact from the completed GitHub Actions run
-to test the image.
+QEMU in BIOS and UEFI modes. Download its `veltos-iso` artifact from the
+completed GitHub Actions run to test the image.
 
 Run the profile checks with:
 
