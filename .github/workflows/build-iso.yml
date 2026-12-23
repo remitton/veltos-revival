@@ -1,0 +1,38 @@
+name: Build VeltOS ISO
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "iso/**"
+      - "tests/**"
+      - ".github/workflows/build-iso.yml"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run profile tests
+        run: python3 -m unittest discover -s tests
+
+      - name: Build ISO with Arch Linux
+        run: |
+          mkdir -p "$RUNNER_TEMP/veltos-iso-out" "$RUNNER_TEMP/veltos-iso-work"
+          docker run --rm --privileged \
+            -v "$GITHUB_WORKSPACE:/src:ro" \
+            -v "$RUNNER_TEMP/veltos-iso-out:/out" \
+            -v "$RUNNER_TEMP/veltos-iso-work:/work" \
+            archlinux:latest \
+            bash -lc 'pacman -Syu --noconfirm archiso && mkarchiso -v -w /work -o /out /src/iso/profile'
+
+      - name: Upload ISO artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: veltos-iso
+          path: ${{ runner.temp }}/veltos-iso-out/*.iso
+          if-no-files-found: error
