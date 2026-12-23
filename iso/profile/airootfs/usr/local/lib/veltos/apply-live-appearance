@@ -9,6 +9,6 @@ if [[ -e "$marker" ]]; then
 fi
 
 plasma-apply-colorscheme VeltOS
-plasma-apply-wallpaperimage /usr/share/wallpapers/VeltOS/contents/images/1920x1080.svg
+plasma-apply-wallpaperimage /usr/share/wallpapers/VeltOS/contents/images/velt-wallpaper.jpg
 mkdir -p "$config_dir"
 touch "$marker"

@@ -55,6 +55,21 @@ class ArchIsoProfileTests(unittest.TestCase):
             (manager / "multi-user.target.wants/NetworkManager.service").is_symlink()
         )
 
+    def test_live_appearance_uses_provided_wallpaper(self):
+        wallpaper = (
+            AIROOTFS
+            / "usr/share/wallpapers/VeltOS/contents/images/velt-wallpaper.jpg"
+        )
+        appearance = (
+            AIROOTFS / "usr/local/lib/veltos/apply-live-appearance"
+        ).read_text(encoding="utf-8")
+
+        self.assertTrue(wallpaper.is_file())
+        self.assertIn(
+            "/usr/share/wallpapers/VeltOS/contents/images/velt-wallpaper.jpg",
+            appearance,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
