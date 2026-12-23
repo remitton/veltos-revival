@@ -1,6 +1,39 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
-  <rect width="1920" height="1080" fill="#754747"/>
-  <path d="M660 1080 1050 0h210L870 1080z" fill="#b83238"/>
-  <path d="M1240 0h210l-390 1080h-210z" fill="#d23c40" opacity=".8"/>
-  <path d="M0 860h1920v220H0z" fill="#333c40" opacity=".58"/>
+  <defs>
+    <linearGradient id="background" x2="0" y2="1">
+      <stop stop-color="#864b4c"/>
+      <stop offset="1" stop-color="#623e43"/>
+    </linearGradient>
+    <linearGradient id="stripe" x2="0" y2="1">
+      <stop stop-color="#242b30"/>
+      <stop offset=".48" stop-color="#30383e"/>
+      <stop offset="1" stop-color="#20262b"/>
+    </linearGradient>
+    <linearGradient id="v-left" x2="1" y2="1">
+      <stop stop-color="#f04b48"/>
+      <stop offset="1" stop-color="#bf292f"/>
+    </linearGradient>
+    <linearGradient id="v-right" x2="0" y2="1">
+      <stop stop-color="#dc373b"/>
+      <stop offset="1" stop-color="#a91f28"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="18"/>
+      <feOffset dy="16"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope=".28"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#background)"/>
+  <path d="M0 448h1920v184H0z" fill="url(#stripe)"/>
+  <path d="M0 448h1920" fill="none" stroke="#667078" stroke-opacity=".28" stroke-width="2"/>
+  <g filter="url(#shadow)">
+    <path d="m748 330 136 0 130 300-112 52z" fill="url(#v-left)"/>
+    <path d="m1014 630 112 52 132-352-136 0z" fill="url(#v-right)"/>
+  </g>
 </svg>
