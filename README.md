@@ -33,6 +33,10 @@ Build on a current Arch Linux system with `archiso` installed:
 sudo mkarchiso -v -w /var/tmp/veltos-work -o out iso/profile
 ```
 
+Pushing ISO profile changes to `main` also runs the **Build VeltOS ISO**
+workflow. Download its `veltos-iso` artifact from the completed GitHub Actions
+run to test the image.
+
 Run the profile checks with:
 
 ```sh

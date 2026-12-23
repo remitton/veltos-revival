@@ -10,3 +10,6 @@ The initial palette is based on the archived Graphene Desktop screenshot:
 These are new theme values. The current wallpaper, `velt-wallpaper.jpg`, was
 provided for the VeltOS Revival project. It is not the historical VeltOS
 wallpaper.
+
+The original UI may have used a Numix theme or icon set. Verify the exact
+variant and its availability before adding it to the live image.

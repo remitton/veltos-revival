@@ -34,6 +34,13 @@ class ArchIsoProfileTests(unittest.TestCase):
 
         self.assertEqual(len(packages), len(set(packages)))
         self.assertTrue({"mkinitcpio", "mkinitcpio-archiso"} <= set(packages))
+        self.assertIn("syslinux", packages)
+
+    def test_bios_and_uefi_boot_configs_are_present(self):
+        self.assertTrue((PROFILE / "syslinux/syslinux.cfg").is_file())
+        self.assertTrue(
+            (PROFILE / "efiboot/loader/entries/01-veltos.conf").is_file()
+        )
 
     def test_live_graphical_session_waits_for_user_and_network(self):
         manager = AIROOTFS / "etc/systemd/system"
