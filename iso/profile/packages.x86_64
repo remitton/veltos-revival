@@ -1,0 +1,16 @@
+archinstall
+base
+dolphin
+firefox
+konsole
+linux
+linux-firmware
+mkinitcpio
+mkinitcpio-archiso
+networkmanager
+noto-fonts
+plasma-meta
+plasma-nm
+sddm
+shadow
+sudo

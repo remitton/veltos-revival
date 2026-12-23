@@ -1,0 +1,13 @@
+{
+  "KPlugin": {
+    "Authors": [
+      {
+        "Name": "VeltOS Revival"
+      }
+    ],
+    "Description": "Original VeltOS Revival geometric wallpaper",
+    "Id": "VeltOS",
+    "License": "CC0-1.0",
+    "Name": "VeltOS"
+  }
+}

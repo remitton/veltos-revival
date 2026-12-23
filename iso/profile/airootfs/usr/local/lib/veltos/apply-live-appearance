@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+config_dir="${XDG_CONFIG_HOME:-"$HOME/.config"}"
+marker="$config_dir/velt-appearance-configured"
+
+if [[ -e "$marker" ]]; then
+    exit 0
+fi
+
+plasma-apply-colorscheme VeltOS
+plasma-apply-wallpaperimage /usr/share/wallpapers/VeltOS/contents/images/1920x1080.svg
+mkdir -p "$config_dir"
+touch "$marker"

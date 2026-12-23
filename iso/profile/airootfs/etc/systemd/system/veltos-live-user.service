@@ -1,0 +1,9 @@
+[Unit]
+Description=Prepare the VeltOS live desktop user
+After=local-fs.target
+Before=display-manager.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/lib/veltos/prepare-live-user
+RemainAfterExit=yes

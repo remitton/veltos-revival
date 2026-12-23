@@ -1,0 +1,36 @@
+{
+  "archinstall_language": "English",
+  "bootloader_config": {
+    "bootloader": "Systemd-boot",
+    "removable": false,
+    "uki": false
+  },
+  "kernels": [
+    "linux"
+  ],
+  "network_config": {
+    "type": "nm"
+  },
+  "ntp": true,
+  "packages": [
+    "firefox",
+    "noto-fonts"
+  ],
+  "profile_config": {
+    "gfx_driver": "All open-source",
+    "greeter": "sddm",
+    "profile": {
+      "details": [
+        "KDE Plasma"
+      ],
+      "main": "Desktop"
+    }
+  },
+  "script": "guided",
+  "swap": {
+    "algorithm": "zstd",
+    "enabled": true
+  },
+  "timezone": "UTC",
+  "version": "3.0.2"
+}

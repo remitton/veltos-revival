@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=VeltOS Appearance
+Exec=/usr/local/lib/veltos/apply-live-appearance
+OnlyShowIn=KDE;

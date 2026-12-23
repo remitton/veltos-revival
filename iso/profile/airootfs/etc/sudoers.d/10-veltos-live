@@ -1,0 +1,1 @@
+veltlive ALL=(root) NOPASSWD: /usr/bin/archinstall

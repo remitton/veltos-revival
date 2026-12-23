@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Install VeltOS
+Comment=Install VeltOS with the guided Arch Linux installer
+Exec=konsole -e sudo /usr/bin/archinstall --config /etc/archinstall/veltos.json
+Icon=system-software-install
+Terminal=false
+Categories=System;
