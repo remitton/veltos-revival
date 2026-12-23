@@ -30,6 +30,31 @@ jobs:
             archlinux:latest \
             bash -lc 'pacman -Syu --noconfirm archiso && mkarchiso -v -w /work -o /out /src/iso/profile'
 
+      - name: Smoke-test ISO boot in QEMU
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends --yes qemu-system-x86
+          iso="$(find "$RUNNER_TEMP/veltos-iso-out" -maxdepth 1 -name '*.iso' -print -quit)"
+          test -n "$iso"
+          log="$RUNNER_TEMP/veltos-qemu-serial.log"
+          set +e
+          timeout --signal=TERM 300s qemu-system-x86_64 \
+            -machine accel=tcg -m 4096 -smp 2 \
+            -cdrom "$iso" -boot order=d \
+            -display none -serial "file:$log" -monitor none -no-reboot
+          qemu_status=$?
+          set -e
+          if [ "$qemu_status" -ne 0 ] && [ "$qemu_status" -ne 124 ]; then
+            echo "QEMU exited unexpectedly with status $qemu_status"
+            tail -n 80 "$log" || true
+            exit "$qemu_status"
+          fi
+          if ! grep -E 'Reached target Graphical Interface|Started .*Simple Desktop Display Manager|Started sddm.service' "$log"; then
+            echo "ISO did not reach the graphical login target"
+            tail -n 80 "$log" || true
+            exit 1
+          fi
+
       - name: Upload ISO artifact
         uses: actions/upload-artifact@v4
         with:
